@@ -10,6 +10,9 @@
 //    using the LOCAL_DB_* variables and creates the database if needed.
 const { Sequelize } = require("sequelize");
 const mysql = require("mysql2/promise");
+// Handed to Sequelize explicitly: on Vercel, Sequelize's own dynamic
+// require("mysql2") is not bundled ("Please install mysql2 package manually").
+const mysql2 = require("mysql2");
 
 let sequelize; // shared instance, created by connectMySQL()
 
@@ -21,6 +24,7 @@ const createSequelizeInstance = (config) =>
     host: config.host,
     port: Number(config.port),
     dialect: "mysql",
+    dialectModule: mysql2,
     dialectOptions: config.ssl
       ? {
           ssl: {
